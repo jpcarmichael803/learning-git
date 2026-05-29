@@ -27,32 +27,13 @@
     const card = el("article", "card");
     card.id = concept.id;
 
-    const grid = el("div", "card__grid");
+    /* Top: header */
+    const header = el("div", "card__header");
+    header.appendChild(el("div", "card__index", `${String(index + 1).padStart(2, "0")} — concept`));
+    header.appendChild(el("h2", "card__title", concept.title));
+    header.appendChild(el("p", "card__tagline", concept.tagline));
 
-    /* Left: copy */
-    const info = el("div", "card__info");
-    info.appendChild(el("div", "card__index", `${String(index + 1).padStart(2, "0")} — concept`));
-    info.appendChild(el("h2", "card__title", concept.title));
-    info.appendChild(el("p", "card__tagline", concept.tagline));
-    info.appendChild(el("p", "card__desc", concept.description));
-
-    info.appendChild(el("h3", "card__subhead", "Things to consider"));
-    const ul = el("ul", "card__consider");
-    concept.considerations.forEach((c) => ul.appendChild(el("li", null, c)));
-    info.appendChild(ul);
-
-    info.appendChild(el("h3", "card__subhead", "Learn more"));
-    const res = el("div", "card__resources");
-    concept.resources.forEach((r) => {
-      const a = el("a", null, r.label);
-      a.href = r.url;
-      a.target = "_blank";
-      a.rel = "noopener";
-      res.appendChild(a);
-    });
-    info.appendChild(res);
-
-    /* Right: animated stage */
+    /* Middle: full-width animated stage */
     const stage = el("div", "card__stage");
     const canvas = el("div", "stage__canvas", concept.svg);
     const bar = el("div", "stage__bar");
@@ -65,9 +46,34 @@
     stage.appendChild(canvas);
     stage.appendChild(bar);
 
-    grid.appendChild(info);
-    grid.appendChild(stage);
-    card.appendChild(grid);
+    /* Bottom: details in two columns */
+    const details = el("div", "card__details");
+
+    const leftCol = el("div", "card__details-left");
+    leftCol.appendChild(el("p", "card__desc", concept.description));
+    leftCol.appendChild(el("h3", "card__subhead", "Learn more"));
+    const res = el("div", "card__resources");
+    concept.resources.forEach((r) => {
+      const a = el("a", null, r.label);
+      a.href = r.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      res.appendChild(a);
+    });
+    leftCol.appendChild(res);
+
+    const rightCol = el("div", "card__details-right");
+    rightCol.appendChild(el("h3", "card__subhead", "Things to consider"));
+    const ul = el("ul", "card__consider");
+    concept.considerations.forEach((c) => ul.appendChild(el("li", null, c)));
+    rightCol.appendChild(ul);
+
+    details.appendChild(leftCol);
+    details.appendChild(rightCol);
+
+    card.appendChild(header);
+    card.appendChild(stage);
+    card.appendChild(details);
 
     return { card, svg: canvas.querySelector("svg"), caption, replay };
   }
